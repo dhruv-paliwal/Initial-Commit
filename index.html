@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Inventory Intelligence | Dashboard</title>
+    <meta name="description" content="AI-powered inventory dashboard for predictive reordering and dynamic stock management." />
+    
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <div id="app-container">
+      <nav class="nav" aria-label="Main Navigation">
+        <div class="nav-brand">
+          <div class="logo-icon"></div>
+          <h1>AI Inventory Intelligence</h1>
+        </div>
+        <div class="nav-tabs" role="tablist">
+          <button class="tab active" role="tab" aria-selected="true" data-target="0">Dashboard</button>
+          <button class="tab" role="tab" aria-selected="false" data-target="1">Reorder Center</button>
+          <button class="tab" role="tab" aria-selected="false" data-target="2">Sales & Data</button>
+        </div>
+        <div class="status-indicator">
+          <span class="status-dot"></span>
+          AI Model Active
+        </div>
+      </nav>
+
+      <main class="main-content">
+        <header class="filters" aria-label="Data Filters">
+          <select aria-label="Warehouse Location" class="fancy-select">
+            <option>Warehouse A</option>
+            <option>Retail Store 1</option>
+            <option>All Locations</option>
+          </select>
+          <select aria-label="Timeframe Range" class="fancy-select">
+            <option>Next 30 Days</option>
+            <option>Next 7 Days</option>
+            <option>Next Quarter</option>
+          </select>
+        </header>
+
+        <!-- SCREEN 0: DASHBOARD -->
+        <section id="screen-0" class="screen active" role="tabpanel">
+          <div class="grid3">
+            <div class="col">
+              <div class="metric-card fade-in">
+                <div class="metric-icon stock-icon"></div>
+                <div class="metric-content">
+                  <div class="metric-label">Current Stock Value</div>
+                  <div class="metric-value">₹24.6L</div>
+                </div>
+                <div class="metric-delta positive">↑ 3.2% vs last month</div>
+              </div>
+              <div class="metric-card fade-in" style="animation-delay: 0.1s;">
+                <div class="metric-icon velocity-icon"></div>
+                <div class="metric-content">
+                  <div class="metric-label">Sales Velocity</div>
+                  <div class="metric-value">148<span class="unit">/day</span></div>
+                </div>
+                <div class="metric-delta positive">↑ 12 units avg</div>
+              </div>
+              <div class="metric-card fade-in" style="animation-delay: 0.2s;">
+                <div class="metric-icon ai-icon"></div>
+                <div class="metric-content">
+                  <div class="metric-label">AI Forecast Accuracy</div>
+                  <div class="metric-value highlight">94%</div>
+                </div>
+                <div class="metric-delta neutral">Last 30-day backtest</div>
+              </div>
+            </div>
+
+            <div class="card fade-in" style="animation-delay: 0.3s;">
+              <h2 class="card-title">Inventory Health — Current vs Predicted Demand</h2>
+              <div id="bars" class="bars-container"></div>
+              <div class="legend">
+                <div class="legend-item"><div class="legend-dot green"></div>Optimal</div>
+                <div class="legend-item"><div class="legend-dot red"></div>Understock Risk</div>
+                <div class="legend-item"><div class="legend-dot yellow"></div>Overstock Risk</div>
+              </div>
+            </div>
+
+            <div class="card fade-in" style="animation-delay: 0.4s;">
+              <h2 class="card-title">Urgent AI Actions</h2>
+              <div class="alert-list" id="alerts"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SCREEN 1: REORDER CENTER -->
+        <section id="screen-1" class="screen" role="tabpanel" hidden>
+          <div class="card mb-16">
+            <div class="section-header-flex">
+              <h2 class="section-header">AI-Generated Reorder Queue</h2>
+              <button class="prim-btn" id="generate-pos-btn">Generate Purchase Orders</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th><input type="checkbox" id="checkAll" aria-label="Select all rows"></th>
+                    <th>Product</th>
+                    <th>SKU</th>
+                    <th>Supplier</th>
+                    <th>Lead Time</th>
+                    <th>Suggested Qty</th>
+                    <th>Predicted Stock-out</th>
+                    <th>Severity</th>
+                  </tr>
+                </thead>
+                <tbody id="reorder-table"></tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h2 class="section-header">Automation Rules</h2>
+            <div id="rules" class="rules-grid"></div>
+          </div>
+        </section>
+
+        <!-- SCREEN 2: SALES & DATA -->
+        <section id="screen-2" class="screen" role="tabpanel" hidden>
+          <h2 class="section-header mb-10">Data Integrations</h2>
+          <div class="integration-grid" id="integrations"></div>
+          
+          <div class="card mb-16">
+            <h2 class="section-header">Historical Sales Log</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Timestamp</th>
+                    <th>Product</th>
+                    <th>Qty Sold</th>
+                    <th>Unit Price</th>
+                    <th>Total</th>
+                  </tr>
+                </thead>
+                <tbody id="sales-table"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="section-header">Demand Drivers — Manually Add Factors</h2>
+            <p class="section-subtitle">Tag upcoming events to instantly adjust AI forecasts for that period.</p>
+            <div class="tag-row" id="tags"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="./main.js"></script>
+  </body>
+</html>
